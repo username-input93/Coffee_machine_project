@@ -6,6 +6,7 @@
     </content>
     <orderEntry type="jdk" jdkName="~\Desktop\Python\Coffeemachine\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module" module-name="100 Days of Code - The Complete Python Pro Bootcamp" />
   </component>
   <component name="PackageRequirementsSettings" />
   <component name="PyDocumentationSettings" />

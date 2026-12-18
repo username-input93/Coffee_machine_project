@@ -41,8 +41,6 @@ def ask_for_coffee_choice():
             print(f"Water: {resources["water"]}ml\nMilk: {resources["milk"]}ml\nCoffee: {resources["coffee"]}g\nMoney: ${earned_money}")
             coffee_type = input("What would you like?: (espresso/latte/cappuccino)").lower().strip()
         elif coffee_type == "off":
-            print("Goodbye")
-            wants_coffe = False
             break
         else:
             coffee_type = input("What would you like?: (espresso/latte/cappuccino)").lower().strip()
@@ -71,17 +69,33 @@ def calculate_resources():
     for ingredients, amount in MENU[coffee_choice]["ingredients"].items():
         resources[ingredients] -= amount
 
+def check_for_missing_resources():
+    test1 = []
+    for a, b in MENU[coffee_choice]["ingredients"].items():
+        test1.append(b)
+    if test1[0] > resources["water"]:
+        return "water"
+    elif test1[1] > resources["Milk"]:
+        return "milk"
+    else:
+        return "coffee"
+
 while wants_coffe:
     coffee_choice = ask_for_coffee_choice()
-    coffee_price = MENU[coffee_choice]["cost"]
-    if compare_resources():
-        inserted_money = check_inserted_money()
-        if inserted_money >= coffee_price:
-            calculate_resources()
-            earned_money += coffee_price
-            print(f"Here is your Change: ${inserted_money}.")
-            print(f"Here is your {coffee_choice}. Enjoy!")
+    if not coffee_choice == "off":
+        coffee_price = MENU[coffee_choice]["cost"]
+        if compare_resources():
+            inserted_money = check_inserted_money()
+            if inserted_money >= coffee_price:
+                calculate_resources()
+                earned_money += coffee_price
+                print(f"Here is your Change: ${inserted_money}.")
+                print(f"Here is your {coffee_choice}. Enjoy!")
+            else:
+                print("Sorry that's not enough money. Money refunded.")
         else:
-            print("Sorry that's not enough money. Money refunded.")
+            print(f"Sorry, there is not enough {check_for_missing_resources()}")
+            break
     else:
-        print("Sorry, there is not enough {")
+        print("Goodbye!")
+        break
