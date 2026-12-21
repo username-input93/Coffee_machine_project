@@ -30,75 +30,71 @@ resources = {
     "coffee": 100,
 }
 
-missing_ingredients_list = []
 earned_money = 0
-wants_coffe = True
 
 def ask_for_coffee_choice():
     """Prompts the user for a drink choice until a valid option is selected."""
-    coffee_type = input("What would you like?: (espresso/latte/cappuccino)").lower().strip()
+    coffee_type = input("What would you like?: (>espresso<) / (>latte<) / (>cappuccino<): ").lower().strip()
     while coffee_type not in MENU:
         if coffee_type == "report":
             print(f"Water: {resources["water"]}ml\nMilk: {resources["milk"]}ml\nCoffee: {resources["coffee"]}g\nMoney: ${earned_money}")
-            coffee_type = input("What would you like?: (espresso/latte/cappuccino)").lower().strip()
+            coffee_type = input("What would you like?: (>espresso<) / (>latte<) / (>cappuccino<): ").lower().strip()
         elif coffee_type == "off":
             break
         else:
-            coffee_type = input("What would you like?: (espresso/latte/cappuccino)").lower().strip()
+            coffee_type = input("What would you like?: (>espresso<) / (>latte<) / (>cappuccino<): ").lower().strip()
     return coffee_type
 
-def compare_and_check_for_missing_resources(ingredients_list):
-    """Compares the available resources with the required resources, adds any insufficient resources to a list, and returns true or false."""
+def compare_and_check_for_missing_resources():
+    """compares the available ingredients with the required ingredients, creates a list of the missing ingredients, and returns true or false
+    along with the list"""
+    ingredients_list = []
     for ingredients, amount in MENU[coffee_choice]["ingredients"].items():
-        if MENU[coffee_choice]["ingredients"][ingredients] > resources[ingredients]:
+        if amount > resources[ingredients]:
             ingredients_list.append(ingredients)
-        elif len(ingredients_list) != 0:
-            return False
-        else:
-            return True
-    return None
+    return len(ingredients_list) == 0, ingredients_list
 
 def check_inserted_money():
     """sums up the inserted coins and returns the total"""
     print("Please insert coins.")
-    while ValueError:
+    while True:
         try:
-            quarter = int(input("How many quarters?: ")) * 0.25
-            dime = int(input("How many dimes?: ")) * 0.10
-            nickel = int(input("How many nickels?: ")) * 0.05
-            pennie = int(input("How many pennies?: ")) * 0.01
-            added_up_change = round(quarter + dime + nickel + pennie, 2)
+            quarters = int(input("How many quarters?: ")) * 0.25
+            dimes = int(input("How many dimes?: ")) * 0.10
+            nickels = int(input("How many nickels?: ")) * 0.05
+            pennies = int(input("How many pennies?: ")) * 0.01
+            added_up_change = round(quarters + dimes + nickels + pennies, 2)
             return added_up_change
         except ValueError:
             print("Please enter valid integers!")
-    return None
-
 
 def calculate_resources():
     """subtracts the required resources from the available resources"""
     for ingredients, amount in MENU[coffee_choice]["ingredients"].items():
         resources[ingredients] -= amount
 
-def calculate_change(one, two):
+def calculate_user_change(paid, cost):
     """calculates the change for the user."""
-    return one - two
+    user_change = paid - cost
+    return round(user_change, 2)
 
-while wants_coffe:
+while True:
     coffee_choice = ask_for_coffee_choice()
     if not coffee_choice == "off":
         coffee_price = MENU[coffee_choice]["cost"]
-        if compare_and_check_for_missing_resources(missing_ingredients_list):
+        enough, missing_ingredients_list = compare_and_check_for_missing_resources()
+        if enough:
             inserted_money = check_inserted_money()
             if inserted_money >= coffee_price:
                 calculate_resources()
                 earned_money += coffee_price
-                change = calculate_change(inserted_money, coffee_price)
+                change = calculate_user_change(inserted_money, coffee_price)
                 print(f"Here is your Change: ${change}.")
                 print(f"Here is your {coffee_choice}. Enjoy!")
             else:
                 print("Sorry that's not enough money. Money refunded.")
         else:
-            print(f"Sorry, there is not enough {missing_ingredients_list}")
+            print(f"Sorry, there is not enough {", ".join(missing_ingredients_list)}. Machine needs to be refilled")
             break
     else:
         print("Goodbye!")
