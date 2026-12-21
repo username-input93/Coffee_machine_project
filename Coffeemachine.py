@@ -63,8 +63,10 @@ def check_inserted_money():
             dimes = int(input("How many dimes?: ")) * 0.10
             nickels = int(input("How many nickels?: ")) * 0.05
             pennies = int(input("How many pennies?: ")) * 0.01
-            added_up_change = round(quarters + dimes + nickels + pennies, 2)
-            return added_up_change
+            if quarters < 0 or dimes < 0 or nickels < 0 or pennies < 0:
+                print("The value must not be negative.")
+                continue
+            return round(quarters * 0.25 + dimes * 0.10 + nickels * 0.05 + pennies * 0.01, 2)
         except ValueError:
             print("Please enter valid integers!")
 
@@ -80,7 +82,7 @@ def calculate_user_change(paid, cost):
 
 while True:
     coffee_choice = ask_for_coffee_choice()
-    if not coffee_choice == "off":
+    if coffee_choice != "off":
         coffee_price = MENU[coffee_choice]["cost"]
         enough, missing_ingredients_list = compare_and_check_for_missing_resources()
         if enough:
@@ -94,7 +96,7 @@ while True:
             else:
                 print("Sorry that's not enough money. Money refunded.")
         else:
-            print(f"Sorry, there is not enough {", ".join(missing_ingredients_list)}. Machine needs to be refilled")
+            print(f"Sorry, there is not enough {", ".join(missing_ingredients_list)}. Machine needs to be refilled.")
             break
     else:
         print("Goodbye!")
