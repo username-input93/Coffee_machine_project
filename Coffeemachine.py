@@ -66,7 +66,7 @@ def check_inserted_money():
             if quarters < 0 or dimes < 0 or nickels < 0 or pennies < 0:
                 print("The value must not be negative.")
                 continue
-            return round(quarters * 0.25 + dimes * 0.10 + nickels * 0.05 + pennies * 0.01, 2)
+            return round(quarters + dimes + nickels + pennies, 2)
         except ValueError:
             print("Please enter valid integers!")
 
